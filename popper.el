@@ -495,14 +495,14 @@ a popup buffer to open."
 (defun popper--modified-mode-line ()
   "Return modified mode-line string."
   (when popper-mode-line
-    (if (consp mode-line-format)
-        (if (member popper-mode-line mode-line-format)
-            mode-line-format
-          (append (cl-subseq (default-value 'mode-line-format) 0 popper-mode-line-position)
-                  (list popper-mode-line
-                        (nthcdr popper-mode-line-position
+    (if (consp (default-value 'mode-line-format))
+        (let ((pos (min popper-mode-line-position
+                       (length (default-value 'mode-line-format)))))
+          (append (cl-subseq (default-value 'mode-line-format) 0 pos)
+                  (cons popper-mode-line
+                        (nthcdr pos
                                 (default-value 'mode-line-format)))))
-      mode-line-format)))
+      (default-value 'mode-line-format))))
 
 (defun popper--restore-mode-lines (win-buf-alist)
   "Restore the default value of `mode-line-format'.
